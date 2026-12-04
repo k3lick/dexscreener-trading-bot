@@ -61,7 +61,14 @@ pip install -r requirements.txt   # pytest + PyYAML only
 python -m memebot.main scan --query "SOL/USDC"
 python -m memebot.main run  --query "SOL/USDC"     # paper only
 python -m memebot.main status
+python -m memebot.main risk-scan --root .   # report-only safety scan
 ```
+
+Optional environment overrides (real env vars win over `.env`):
+`MEMEBOT_CONFIG`, `MEMEBOT_STATE_PATH`, `MEMEBOT_LOG_LEVEL`. Add
+`--json-out run.json` to `scan`, `run`, `status`, or `risk-scan` for a
+machine-readable summary. Logs are timestamped and redact `Bearer`,
+`sk-`, `ghp_`, and `github_pat_` values.
 
 Tune filters and risk limits in `config/config.example.yaml`:
 
